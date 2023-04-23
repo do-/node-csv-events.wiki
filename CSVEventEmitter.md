@@ -12,4 +12,12 @@
 |`buf`|String|The internal buffer containing unparsed portion of the text gathered from `write` arguments|
 |`from`|Number|Starting position of the current cell in `buf`|
 |`to`|Number|Ending position of the current cell in `buf`|
+|`empty`|any|Copy of the `empty` option|
 |`value`|String|Unquoted value of `buf.slice (from, to)`, replaced with `empty` for a zero length string (computed property)|
+
+# Properties
+|Name|Default value|Description|
+|-|-|-|
+|`delimiter`|`','`|Column delimiter|
+|`empty`|`null`|The `value` corresponding to zero length cell content|
+|`maxLength`|1e6|The maximum `buf.length` allowed (inherently, the maximum length of `write` and `end` arguments)|
