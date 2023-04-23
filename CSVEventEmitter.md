@@ -38,13 +38,6 @@ npm install csv-events
 |`empty`|`null`|The `value` corresponding to zero length cell content|
 |`maxLength`|1e6|The maximum `buf.length` allowed (inherently, the maximum length of `write` and `end` arguments)|
 
-For line breaks, both:
-* `CRLF` (`'\r\n'`, RFC 4180, Windows style) and
-* `LF`  (`'\n'`, UNIX style)
-work without explicit option setting.
-
-There is currently no way to use CSVEventEmitter directly with text files generated with MacOS 9--/Commodore neither any plans to make it possible.
-
 # Methods
 |Name|Description|
 |-|-|
@@ -65,5 +58,13 @@ There is currently no way to use CSVEventEmitter directly with text files genera
 |`buf`|String|The internal buffer containing unparsed portion of the text gathered from `write` arguments|
 |`from`|Number|Starting position of the current cell in `buf`|
 |`to`|Number|Ending position of the current cell in `buf`|
-|`empty`|any|Copy of the `empty` option|
 |`value`|String|Unquoted value of `buf.slice (from, to)`, replaced with `empty` for a zero length string (computed property)|
+
+# Limitations
+## Line breaks
+`CSVEventEmitter` always recognizes both:
+* `CRLF` (`'\r\n'`, RFC 4180, Windows style) and
+* `LF`  (`'\n'`, UNIX style)
+as line breaks without explicit option setting.
+
+There is no way to apply CSVEventEmitter directly to texts generated with MacOS pre-X, Commodore, Amiga etc. neither any plans to implement such compatibility features.
