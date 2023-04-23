@@ -15,7 +15,7 @@
 |`empty`|any|Copy of the `empty` option|
 |`value`|String|Unquoted value of `buf.slice (from, to)`, replaced with `empty` for a zero length string (computed property)|
 
-# Properties
+# Constructor Options
 |Name|Default value|Description|
 |-|-|-|
 |`delimiter`|`','`|Column delimiter|
