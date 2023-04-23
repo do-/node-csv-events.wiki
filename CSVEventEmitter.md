@@ -1,5 +1,23 @@
 `CSVEventEmitter` is a [CSV](https://datatracker.ietf.org/doc/html/rfc4180) parser implemented as an [event emitter](https://nodejs.org/dist/latest/docs/api/events.html).
 
+```js
+const {CSVEventEmitter} = require ('node-csv-events')
+
+const ee = new CSVEventEmitter ({
+// delimiter: ',',
+// empty: null,
+// maxLength: 1e6,
+})
+
+const names = []; ee.on ('c', () => {
+  if (ee.row !== 0n && ee.column === 1) names.push (ee.value)
+})
+
+ee.write ('ID,NAME\r\n')
+ee.write ('1,admin\r\n')
+ee.end ('2,user\r\n') // names will be ['admin', 'user']
+```
+
 Incoming data in form of [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)s are supplied via the `write` and `end` synchronous methods (this API is loosely based on [StringDecoder](https://nodejs.org/dist/latest/docs/api/string_decoder.html)'s one) producing a sequence of `c` (_"cell"_) and `r` (_"row"_) events.
 
 No event carries any payload, though the parsed content details such as
