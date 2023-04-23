@@ -27,6 +27,10 @@ No event carries any payload, though the parsed content details such as
 are available via the `CSVEventEmitter` instance properties.
 
 This approach lets the application read selected portions of incoming text without the overhead related to data not in use.
+# Installation
+```
+npm install csv-events
+```
 
 # Constructor Options
 |Name|Default value|Description|
