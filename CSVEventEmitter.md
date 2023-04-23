@@ -1,7 +1,7 @@
 `CSVEventEmitter` is a [CSV](https://datatracker.ietf.org/doc/html/rfc4180) parser implemented as an [event emitter](https://nodejs.org/dist/latest/docs/api/events.html).
 
 ```js
-const {CSVEventEmitter} = require ('node-csv-events')
+const {CSVEventEmitter} = require ('csv-events')
 
 const ee = new CSVEventEmitter ({
 // delimiter: ',',
