@@ -24,9 +24,8 @@ No event carries any payload, though the parsed content details such as
 * row, column numbers;
 * unquoted cell content
 
-are available via the `CSVEventEmitter` instance properties.
+are available via the `CSVEventEmitter` instance properties. This approach lets the application read selected portions of incoming text avoiding some overhead related to data not in use.
 
-This approach lets the application read selected portions of incoming text without the overhead related to data not in use.
 # Installation
 ```
 npm install csv-events
@@ -38,6 +37,13 @@ npm install csv-events
 |`delimiter`|`','`|Column delimiter|
 |`empty`|`null`|The `value` corresponding to zero length cell content|
 |`maxLength`|1e6|The maximum `buf.length` allowed (inherently, the maximum length of `write` and `end` arguments)|
+
+For line breaks, both:
+* CRLF ('\r\n', RFC 4180, Windows style) and
+* LF  ('\n', UNIX style)
+work without explicit option setting.
+
+There is currently no way to use CSVEventEmitter directly with text files generated with MacOS 9--/Commodore neither any plans to make it possible.
 
 # Methods
 |Name|Description|
