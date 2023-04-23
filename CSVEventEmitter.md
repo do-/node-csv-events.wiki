@@ -14,8 +14,8 @@ const names = []; ee.on ('c', () => {
 })
 
 ee.write ('ID,NAME\r\n')
-ee.write ('1,admin\r\n')
-ee.end ('2,user\r\n') // names will be ['admin', 'user']
+ee.write ('1,admin\n')
+ee.end ('2,user\n') // names will be ['admin', 'user']
 ```
 
 Incoming data in form of [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)s are supplied via the `write` and `end` synchronous methods (this API is loosely based on [StringDecoder](https://nodejs.org/dist/latest/docs/api/string_decoder.html)'s one) producing a sequence of `c` (_"cell"_) and `r` (_"row"_) events.
