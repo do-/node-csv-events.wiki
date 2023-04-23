@@ -61,7 +61,7 @@ npm install csv-events
 |`value`|String|Unquoted value of `buf.slice (from, to)`, replaced with `empty` for a zero length string (computed property)|
 
 # Limitations
-## Line breaks
+## Line Breaks
 `CSVEventEmitter` always recognizes both:
 * `CRLF` (`'\r\n'`, RFC 4180, Windows style) and
 * `LF`  (`'\n'`, UNIX style)
@@ -69,7 +69,7 @@ as line breaks without explicit option setting.
 
 There is no way to apply `CSVEventEmitter` directly to texts generated with MacOS pre-X, Commodore, Amiga etc. neither any plans to implement such compatibility features.
 
-## Validity
-`CSVEventEmitter` doesn't make any attempt to restore data from broken CSV content. So, a single unbalanced double quote will make all the rest of file lost.
+## CSV Validity
+`CSVEventEmitter` doesn't make any attempt to restore data from broken CSV source. So, a single unbalanced double quote will make all the rest of file lost.
 
 The best `CSVEventEmitter` can do in such case is not to waste too much memory keeping its internal buffer not bigger than `maxLength` characters.
