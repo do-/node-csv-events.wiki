@@ -39,8 +39,8 @@ npm install csv-events
 |`maxLength`|1e6|The maximum `buf.length` allowed (inherently, the maximum length of `write` and `end` arguments)|
 
 For line breaks, both:
-* CRLF ('\r\n', RFC 4180, Windows style) and
-* LF  ('\n', UNIX style)
+* `CRLF` (`'\r\n'`, RFC 4180, Windows style) and
+* `LF`  (`'\n'`, UNIX style)
 work without explicit option setting.
 
 There is currently no way to use CSVEventEmitter directly with text files generated with MacOS 9--/Commodore neither any plans to make it possible.
