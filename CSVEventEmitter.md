@@ -1,6 +1,13 @@
 `CSVEventEmitter` is a [CSV](https://datatracker.ietf.org/doc/html/rfc4180) parser implemented as an [event emitter](https://nodejs.org/dist/latest/docs/api/events.html).
 
-Incoming data in form of [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)s are supplied via the `write` and `end` synchronous methods (this API is loosely based on [StringDecoder](https://nodejs.org/dist/latest/docs/api/string_decoder.html)'s one).
+Incoming data in form of [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)s are supplied via the `write` and `end` synchronous methods (this API is loosely based on [StringDecoder](https://nodejs.org/dist/latest/docs/api/string_decoder.html)'s one) producing a sequence of `c` (_"cell"_) and `r` (_"row"_) events.
+
+No event carries any payload, though the parsed content details such as
+* row, column numbers;
+* cell content
+are available via the `CSVEventEmitter` instance properties.
+
+This approach lets the application read selected portions of incoming text without the overhead related to data not in use.
 
 # Constructor Options
 |Name|Default value|Description|
