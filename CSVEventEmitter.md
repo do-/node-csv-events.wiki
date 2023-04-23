@@ -10,3 +10,5 @@
 |`row`|BigInt|Number of the current row: `0n` for the CSV header, if present|
 |`column`|Number|Number of the current column, `0` based|
 |`buf`|String|The internal buffer containing unparsed portion of the text gathered from `write` arguments|
+|`from`|Number|Starting position of the current cell in `buf`|
+|`to`|Number|Ending position of the current cell in `buf`|
