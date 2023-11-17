@@ -7,18 +7,20 @@ const csv = CSVReader ({
 //  delimiter: ',',
 //  empty: null,
     columns: [
-      'id',                      // 1st column: read as `id`, unquote
-      null,                      // 2nd column: to ignore
-      {name: 'name', raw: true}, // 3rd column: read as `name`, with quotes
+      'id',            // 1st column: read as `id`, unquote
+      null,            // 2nd column: to ignore
+      {
+        name: 'name',  // 3rd column: read as `name`
+//      raw: true      // leave it quoted, e. g. to print in CSV
+      }, 
     ]
 })
 
 myReadUtf8CsvTextStream.pipe (csv)
 
 for await (const {id, name} of csv) {
-  myWriteCsvStream.write (`${id},${name}\n`)
+// do something with `id` and `name` 
 }
-myWriteCsvTextStream.end ()
 ```
 
 # Constructor Options
