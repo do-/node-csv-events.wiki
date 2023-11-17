@@ -2,6 +2,23 @@
 
 ```js
 const {CSVReader} = require ('csv-events')
+
+const csv = CSVReader ({
+//  delimiter: ',',
+//  empty: null,
+    columns: [
+      'id',                      // 1st column: read as `id`, unquote
+      null,                      // 2nd column: to ignore
+      {name: 'name', raw: true}, // 3rd column: read as `name`, with quotes
+    ]
+})
+
+myReadUtf8CsvTextStream.pipe (csv)
+
+for await (const {id, name} of csv) {
+  myWriteCsvStream.write (`${id},${name}\n`)
+}
+myWriteCsvTextStream.end ()
 ```
 
 # Constructor Options
