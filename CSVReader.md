@@ -13,7 +13,7 @@ const csv = CSVReader ({
       null,            // 2nd column: to ignore
       {
         name: 'name',  // 3rd column: read as `name`
-//      raw: true      // leave it quoted, e. g. to print in CSV
+//      raw: true      // if you prefer to leave it quoted
       }, 
     ]
 })
