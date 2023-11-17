@@ -4,6 +4,7 @@
 const {CSVEventEmitter} = require ('csv-events')
 
 const ee = new CSVEventEmitter ({
+   mask: 0b101 // only 1st and 3rd column will be signaled
 // delimiter: ',',
 // empty: null,
 // maxLength: 1e6,
@@ -46,11 +47,11 @@ npm install csv-events
 |`end (s)`| Execute `write (s)` and emit last events for the rest of `buf` and, finally, emits `'end'`|
 
 # Events
-|Name|Description|
+|Name|Payload|Description|
 |-|-|
-|`c`| Emitted for each cell which number satisfies `mask` when its content is available (via `value` and `raw` properties, see below)|
-|`r`| Emitted for each row completed|
-|`end`| Emitted by `end (s)`|
+|`c`|`column`| Emitted for each cell which number satisfies `mask` when its content is available (via `value` and `raw` properties, see below)|
+|`r`| | Emitted for each row completed|
+|`end`| | Emitted by `end (s)`|
 
 # Properties
 |Name|Type|Description|
