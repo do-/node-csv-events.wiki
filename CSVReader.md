@@ -37,3 +37,7 @@ Specifying `columns` is mandatory to create a `CSVReader`. It must be an array w
 * either `null` (for columns to bypass)
 * or a `{name, raw}` object
   * that can be shortened to a string `name`.
+
+`name`s are used as keys when constructing output objects.
+
+Corresponding values are `string`s, except for the zero length case when the `empty` option value is used instead, `null` by default.
