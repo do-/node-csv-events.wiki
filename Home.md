@@ -2,3 +2,8 @@
 
 * [CSVEventEmitter](CSVEventEmitter): a low level event emitter;
 * [CSVReader](CSVReader): an application level object stream transformer.
+
+# Installation
+```
+npm install csv-events
+```
