@@ -34,6 +34,7 @@ npm install csv-events
 # Constructor Options
 |Name|Default value|Description|
 |-|-|-|
+|`mask`| |Bit mask of required fields|
 |`delimiter`|`','`|Column delimiter|
 |`empty`|`null`|The `value` corresponding to zero length cell content|
 |`maxLength`|1e6|The maximum `buf.length` allowed (inherently, the maximum length of `write` and `end` arguments)|
@@ -47,15 +48,17 @@ npm install csv-events
 # Events
 |Name|Description|
 |-|-|
-|`c`| Emitted for each cell when its content is available (via the `value` property, see below)|
+|`c`| Emitted for each cell which number satisfies `mask` when its content is available (via `value` and `raw` properties, see below)|
 |`r`| Emitted for each row completed|
 |`end`| Emitted by `end (s)`|
 
 # Properties
 |Name|Type|Description|
 |-|-|-|
+|`unit`|Number or Bigint|`1` corresponding to `mask` by type|
 |`row`|BigInt|Number of the current row: `0n` for the CSV header, if present|
 |`column`|Number|Number of the current column, `0` based|
+|`index`|Number or Bigint|Single bit mask corresponding to `column` (2**column)|
 |`buf`|String|The internal buffer containing unparsed portion of the text gathered from `write` arguments|
 |`from`|Number|Starting position of the current cell in `buf`|
 |`to`|Number|Ending position of the current cell in `buf`|
