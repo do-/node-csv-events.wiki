@@ -28,7 +28,8 @@ for await (const {id, name} of csv) {
 # Constructor Options
 |Name|Default value|Description|
 |-|-|-|
-|`columns`| |Array of column definitions: `null`s, strings or `{name, raw}` objects|
+|`columns`| |Array of column definitions (see below)|
 |`delimiter`|`','`|Column delimiter|
 |`empty`|`null`|The `value` corresponding to zero length cell content|
 |`maxLength`|1e6|The maximum `buf.length` allowed (inherently, the maximum length of `write` and `end` arguments)|
+## More on `columns`
