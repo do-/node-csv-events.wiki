@@ -33,3 +33,7 @@ for await (const {id, name} of csv) {
 |`empty`|`null`|The `value` corresponding to zero length cell content|
 |`maxLength`|1e6|The maximum `buf.length` allowed (inherently, the maximum length of `write` and `end` arguments)|
 ## More on `columns`
+Specifying `columns` is mandatory to create a `CSVReader`. It must be an array which every element is:
+* either `null` (for columns to bypass)
+* or a `{name, raw}` object
+  * that can be shortened to a string `name`.
