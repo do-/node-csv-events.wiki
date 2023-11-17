@@ -45,3 +45,5 @@ Corresponding values are `string`s, except for the zero length case when the `em
 Normally, those string values come unquoted, but by using the `raw` option, one can turn off this processing. This may have sense in two cases:
 * the values read are immediately printed in another CSV stream, so quotes are reused;
 * for data guaranteed to be printed as is, reading raw cells content is slightly faster.
+
+For CSV rows with less cells than `columns.length`, properties my be missing. The `\n` CSV will be read as a single `{}` object.
