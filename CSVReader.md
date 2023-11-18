@@ -7,6 +7,7 @@ const {CSVReader} = require ('csv-events')
 
 const csv = CSVReader ({
 //  delimiter: ',',
+//  skip: 0,           // header lines
 //  empty: null,
     columns: [
       'id',            // 1st column: read as `id`, unquote
