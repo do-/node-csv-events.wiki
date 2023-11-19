@@ -8,7 +8,9 @@ const {CSVReader} = require ('csv-events')
 const csv = CSVReader ({
 //  delimiter: ',',
 //  skip: 0,           // header lines
-//  empty: null,
+//  rowNumField: '#',  // how to name the line # property
+//  rowNumBase: 1,     // what # has the 1st not skipped line
+//  empty: null,       // how to interpret empty values (`''`)
     columns: [
       'id',            // 1st column: read as `id`, unquote
       null,            // 2nd column: to ignore
@@ -32,6 +34,8 @@ for await (const {id, name} of csv) {
 |`columns`| |Array of column definitions (see below)|
 |`delimiter`|`','`|Column delimiter|
 |`skip`|`0`|Number of header lines to ignore|
+|`rowNumField`|`null`|The name of the line # property (`null` for no numbering)|
+|`rowNumBase`|`1 - skip`|The 1st output record line # |
 |`empty`|`null`|The `value` corresponding to zero length cell content|
 |`maxLength`|1e6|The maximum cell length allowed (to prevent a memory overflow)|
 ## More on `columns`
