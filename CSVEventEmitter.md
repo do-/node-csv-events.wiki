@@ -35,7 +35,7 @@ npm install csv-events
 # Constructor Options
 |Name|Default value|Description|
 |-|-|-|
-|`mask`| |Bit mask of required fields|
+|`mask`|`0`|Bit mask of required fields, `0` means 'all'|
 |`delimiter`|`','`|Column delimiter|
 |`empty`|`null`|The `value` corresponding to zero length cell content|
 |`maxLength`|1e6|The maximum `buf.length` allowed (inherently, the maximum length of `write` and `end` arguments)|
