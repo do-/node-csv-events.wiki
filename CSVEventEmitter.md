@@ -48,7 +48,7 @@ npm install csv-events
 
 # Events
 |Name|Payload|Description|
-|-|-|
+|-|-|-|
 |`c`|`column`| Emitted for each cell which number satisfies `mask` when its content is available (via `value` and `raw` properties, see below)|
 |`r`| | Emitted for each row completed|
 |`end`| | Emitted by `end (s)`|
