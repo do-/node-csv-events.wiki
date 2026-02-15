@@ -35,7 +35,7 @@ In general, the incoming stream may contain:
 * then, `${header} >= 0` lines describing the column model (e. g. one line with column names, but maybe more to specify types etc.);
 * finally, the body: a sequence of uniformly formatted lines.
 
-`CSVReader` skips the margin, reads the header and then yields one record object for each line of the body.
+`CSVReader` skips the margin, reads the header and then yields one record object for each line of the body. The one exception is a stream consisting of a single line break (this is how MS Excel saves empty sheets) — in this case, no record is yielded at all.
 
 Records may represent lines as plain `Array`s of values or as key-value dictionary objects: it's configurable via the `recordClass` option. Custom classes are allowed.
 
