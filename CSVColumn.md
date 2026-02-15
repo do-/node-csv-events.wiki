@@ -7,7 +7,7 @@
 |`options`|`Array`| `[name, ...]` |
 
 # Properties
-|Name|Type|Description|
+|Name|Value|Note|
 |-|-|-|
-|`name`|Copy of the 1st option
-|`value`|`reader.csv.value`
+|`name`|Copy of the 1st option|The key to use when writing the value into a record
+|`value`|`reader.csv.value`| The value read from CSV ready to be written into a record
