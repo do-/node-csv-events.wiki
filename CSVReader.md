@@ -54,10 +54,9 @@ These options are passed to the internal [CSVEventEmitter](https://github.com/do
 |`maxColumns`|`16384`|Maximum # of columns in the `header`|
 |`header`|`0`|Number of lines to gather `columns` definition|
 
-### More on `columns`
-Specifying columns is mandatory: either explicitly or via `header`. 
+Specifying columns is mandatory: either explicitly (as the `columns` option) or via the first `header` text lines. 
 
-It must be an array which every element is:
+The `columns` option, is set. must be an array which every element is:
 * either `null` (for columns to bypass)
 * or a `[name, ...]` array (2nd element and so on are ignored by [CSVColumn](https://github.com/do-/node-csv-events/wiki/CSVColumn) but may be used in derived classes)
   * that can be shortened to a string `name`.
