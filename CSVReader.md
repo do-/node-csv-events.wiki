@@ -47,8 +47,10 @@ These options are passed to the internal [CSVEventEmitter](https://github.com/do
 ## Column Definitions
 |Name|Default value|Description|
 |-|-|-|
-|`header`|`0`|Number of lines to gather `columns` definition|
+|`columnClass`|||
 |`columns`||See below|
+|`maxColumns`|||
+|`header`|`0`|Number of lines to gather `columns` definition|
 
 ### More on `columns`
 Specifying `columns` is mandatory to create a `CSVReader`. It must be an array which every element is:
