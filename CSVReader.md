@@ -70,4 +70,6 @@ Normally, those string values come unquoted, but by using the `raw` option, one 
 * the values read are immediately printed into another CSV stream, so quotes are reused;
 * for data guaranteed to be printed as is, reading raw cells content is slightly faster.
 
-For CSV rows with less cells than `columns.length`, properties my be missing. The `\n` CSV will be read as a single `{}` object.
+For CSV rows with less cells than `columns.length`, properties my be missing. 
+
+The `\n` CSV will be read as a single `recordClass` object (`{}` by default).
