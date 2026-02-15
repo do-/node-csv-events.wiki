@@ -37,7 +37,9 @@ In general, the incoming stream may contain:
 
 `CSVReader` skips the margin, reads the header and then yields one record object for each line of the body.
 
-Records may represent lines as plain arrays of values or as key-value dictionary objects: it's configurable via the `recordClass` option. Custom classes are allowed.
+Records may represent lines as plain `Array`s of values or as key-value dictionary objects: it's configurable via the `recordClass` option. Custom classes are allowed.
+
+Each record may be augmented with an extra property containing the row number: this is configured via `rowNumField` and `rowNumBase` options.
 
 # Constructor Options
 ## Low Level 
