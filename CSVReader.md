@@ -5,20 +5,25 @@ const {CSVReader, CSVColumn} = require ('csv-events')
 
 const csv = CSVReader ({
 //  delimiter: ',',
-//  skip: 0,           // header lines
-//  rowNumField: '#',  // how to name the line # property
-//  rowNumBase: 1,     // what # has the 1st not skipped line
-//  empty: null,       // how to interpret empty values (`''`)
+//  skip: 0,             // header lines
+//  rowNumField: '#',    // how to name the line # property
+//  rowNumBase: 1,       // what # has the 1st not skipped line
+//  empty: null,         // how to interpret empty values (`''`)
 
 //  columnClass: class extends CSVColumn {...}
     columns: [
-      'id',            // 1st column: read as `id`, unquote
-      null,            // 2nd column: to ignore
+      'id',              // 1st column: read as `id`, unquote
+      null,              // 2nd column: to ignore
       [
-        'name',        // 3rd column: read as `name`
-//      'VARCHAR2',    // may be used by the custom `columnClass`
+        'name',          // 3rd column: read as `name`
+//      'VARCHAR2',      // may be used by the custom `columnClass`
 //      ...
       ]
+
+//    header: 2,         // to read `columns` from first two CSV lines 
+//    mask: 0b101,       // only the 1st and 3rd column 
+//    maxColumns: 16384, // leak protection: 16384 is the Excel limit
+
 })
 
 myReadUtf8CsvTextStream.pipe (csv)
