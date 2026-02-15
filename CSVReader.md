@@ -29,16 +29,24 @@ for await (const {id, name} of csv) {
 ```
 
 # Constructor Options
-## Low Level (see CSVEventEmitter)
+## Low Level 
+These options are passed to the internal [CSVEventEmitter](https://github.com/do-/node-csv-events/wiki/CSVEventEmitter) instance:
 |Name|Default value|Description|
+|-|-|-|
 |`delimiter`|`','`|Column delimiter|
 |`empty`|`null`|The `value` corresponding to zero length cell content|
 |`maxLength`|1e6|The maximum cell length allowed (to prevent a memory overflow)|
 
-
+## Row Selection and Numbering
 |Name|Default value|Description|
 |-|-|-|
-|`columns`| |Array of column definitions (see below)|
+|`skip`|`0`|Number of header lines to ignore|
+|`rowNumBase`|`1`|The 1st output record line # |
+|`rowNumField`|`null`|The name of the line # property (`null` for no numbering)|
+
+## Column Definitions
+|Name|Default value|Description|
+|-|-|-|
 |`skip`|`0`|Number of header lines to ignore|
 |`rowNumBase`|`1`|The 1st output record line # |
 |`rowNumField`|`null`|The name of the line # property (`null` for no numbering)|
