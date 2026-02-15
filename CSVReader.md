@@ -23,7 +23,7 @@ const csv = CSVReader ({
       ]
 
 //    header: 2,         // to read `columns` from first two CSV lines 
-//    mask: 0b101,       // only the 1st and 3rd column 
+//    mask: 0b101,       // only the 1st and 3rd column will be read
 //    maxColumns: 16384, // leak protection: 16384 is the Excel limit
 
 })
