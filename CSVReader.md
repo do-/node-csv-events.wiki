@@ -1,7 +1,7 @@
 `CSVReader` is an asynchronous [CSV](https://datatracker.ietf.org/doc/html/rfc4180) parser implemented as an object mode [stream.Transform](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform).
 
 ```js
-const {CSVReader} = require ('csv-events')
+const {CSVReader, CSVColumn} = require ('csv-events')
 
 const csv = CSVReader ({
 //  delimiter: ',',
@@ -9,12 +9,15 @@ const csv = CSVReader ({
 //  rowNumField: '#',  // how to name the line # property
 //  rowNumBase: 1,     // what # has the 1st not skipped line
 //  empty: null,       // how to interpret empty values (`''`)
+
+//  columnClass: class extends CSVColumn {...}
     columns: [
       'id',            // 1st column: read as `id`, unquote
       null,            // 2nd column: to ignore
       [
         'name',        // 3rd column: read as `name`
-//       extraParam
+//      'VARCHAR2',    // may be used by the custom `columnClass`
+//      ...
       ]
 })
 
@@ -40,7 +43,7 @@ Records may represent lines as plain `Array`s of values or as key-value dictiona
 
 Each record may be augmented with an extra property containing the row number: this is configured via `rowNumField` and `rowNumBase` options.
 
-It's presumed that all body lines have the same structure: first of all, the same number of cells. The data model is either provided as the `columns` option, or is read from the first `${header}` lines (only `${mask}`ed columns, when set). In all cases, for each definition provided, a [CSVColumn](https://github.com/do-/node-csv-events/wiki/CSVColumn) or its descendant instance is created.
+It's presumed that all body lines have the same structure: at least, the same number of cells. The data model is either provided as the `columns` option, or is read from the first `${header}` lines (only `${mask}`ed columns, when set). In all cases, for each definition provided, a [CSVColumn](https://github.com/do-/node-csv-events/wiki/CSVColumn) or its descendant instance is created.
 
 # Constructor Options
 ## Low Level 
