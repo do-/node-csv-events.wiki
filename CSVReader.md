@@ -56,19 +56,6 @@ Specifying `columns` is mandatory to create a `CSVReader`. It must be an array w
 * or a `{name, raw}` object
   * that can be shortened to a string `name`.
 
-`name`s are used as keys when constructing output objects.)|
-
-## Column Definitions
-|Name|Default value|Description|
-|-|-|-|
-|`columns`||See below|
-
-### More on `columns`
-Specifying `columns` is mandatory to create a `CSVReader`. It must be an array which every element is:
-* either `null` (for columns to bypass)
-* or a `{name, raw}` object
-  * that can be shortened to a string `name`.
-
 `name`s are used as keys when constructing output objects.
 
 Corresponding values are `string`s, except for the zero length case when the `empty` option value is used instead, `null` by default.
