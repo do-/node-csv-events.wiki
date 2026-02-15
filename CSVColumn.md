@@ -1,4 +1,4 @@
-`CSVColumn` is a class representing a table column. It is used internally by [CSVReader](https://github.com/do-/node-csv-events/wiki/CSVReader) and can be superclassed to implement specific value conversions: parsing etc.
+`CSVColumn` is a class representing a table column. It is used internally by [CSVReader](https://github.com/do-/node-csv-events/wiki/CSVReader) and can be superclassed with overloaded `value` getters to implement specific data conversions: parsing etc., e. g. based on the 2nd and further options.
 
 # Constructor Options
 |Name|Type|Description|
