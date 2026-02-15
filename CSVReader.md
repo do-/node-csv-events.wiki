@@ -77,14 +77,3 @@ These options are passed to the internal [CSVEventEmitter](https://github.com/do
 |`mask`|`0`|Unless `0` with `header` set, only `mask`ed columns will be read|
 |`maxColumns`|`16384`|Maximum # of columns in the `header` (to prevent a memory overflow)|
 |`header`|`0`|Number of lines to gather `columns` definition|
-
-Specifying columns is mandatory: either explicitly (as the `columns` option) or via the first `header` text lines. 
-
-The `columns` option, is set. must be an array which every element is:
-* either `null` (for columns to bypass)
-* or a `[name, ...]` array (2nd element and so on are ignored by [CSVColumn](https://github.com/do-/node-csv-events/wiki/CSVColumn) but may be used in derived classes)
-  * that can be shortened to a string `name`.
-
-`name`s are used as keys when constructing output objects (unless `recordClass === Array` in which case column `names` are ignored).
-
-Corresponding values are `string`s, except for the zero length case when the `empty` option value is used instead, `null` by default.
