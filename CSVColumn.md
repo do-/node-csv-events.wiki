@@ -5,3 +5,9 @@
 |-|-|-|
 |`reader`|[`CSVReader`](https://github.com/do-/node-csv-events/wiki/CSVReader)| The parent instance |
 |`options`|`Array`| `[name, ...]` |
+
+# Properties
+|Name|Type|Description|
+|-|-|
+|`name`|Copy of the 1st option
+|`value`|`reader.csv.value`
