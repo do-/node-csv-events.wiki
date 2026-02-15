@@ -7,6 +7,8 @@ In general, the incoming stream may contain:
 * then, `${header} >= 0` lines describing the column model (e. g. one line with column names, but maybe more to specify types etc.);
 * finally, the body: a sequence of uniformly formatted lines.
 
+`CSVReader` skips the margin, reads the header and then yields one object for each line of the body.
+
 ```js
 const {CSVReader} = require ('csv-events')
 
