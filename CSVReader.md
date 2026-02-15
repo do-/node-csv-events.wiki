@@ -3,9 +3,9 @@
 The input stream must be binary, utf-8 encoded representation of a CSV text with either `CRLF` (`'\r\n'`) or `LF` (`'\n'`) line breaks.
 
 In general, the incoming stream may contain:
-* first, `${skip}` totally ignored lines (the margin);
-* then `${header}` lines describing the column model (e. g. one line with column names, but maybe more to specify types etc.);
-* finally, the sequence of uniformly formatted lines each of which yields one output object.
+* first, `${skip} >= 0` totally ignored lines (the margin);
+* then, `${header} >= 0` lines describing the column model (e. g. one line with column names, but maybe more to specify types etc.);
+* finally, the body: a sequence of uniformly formatted lines.
 
 ```js
 const {CSVReader} = require ('csv-events')
