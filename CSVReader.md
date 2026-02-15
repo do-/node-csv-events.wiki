@@ -77,5 +77,3 @@ The `columns` option, is set. must be an array which every element is:
 `name`s are used as keys when constructing output objects (unless `recordClass === Array` in which case column `names` are ignored).
 
 Corresponding values are `string`s, except for the zero length case when the `empty` option value is used instead, `null` by default.
-
-The `\n` CSV will be read as a single `recordClass` object (`{}` by default).
