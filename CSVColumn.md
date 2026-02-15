@@ -16,4 +16,4 @@
 ## `copyValue ()`
 This method (normally, not to be overloaded) writes `this.value` into `this.reader.record`:
 * for an `Array` record, it `push()`es the `value`;
-* otherwise, it sets is as a property with `[this.name]`.
+* otherwise, it sets it as a property with `[this.name]`.
