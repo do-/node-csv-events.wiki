@@ -40,6 +40,7 @@ These options are passed to the internal [CSVEventEmitter](https://github.com/do
 ## Row Selection and Numbering
 |Name|Default value|Description|
 |-|-|-|
+|`recordClass`|`Object`|May be set as `Array`|
 |`rowNumBase`|`1`|The 1st output record line # |
 |`rowNumField`|`null`|The name of the line # property (`null` for no numbering)|
 |`skip`|`0`|Number of top lines to ignore (before `header`, if any)|
