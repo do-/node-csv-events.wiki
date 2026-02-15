@@ -55,7 +55,9 @@ These options are passed to the internal [CSVEventEmitter](https://github.com/do
 |`header`|`0`|Number of lines to gather `columns` definition|
 
 ### More on `columns`
-Specifying `columns` is mandatory to create a `CSVReader`. It must be an array which every element is:
+Specifying columns is mandatory: either explicitly or via `header`. 
+
+It must be an array which every element is:
 * either `null` (for columns to bypass)
 * or a `{name, raw}` object
   * that can be shortened to a string `name`.
