@@ -49,9 +49,9 @@ These options are passed to the internal [CSVEventEmitter](https://github.com/do
 ## Column Definitions
 |Name|Default value|Description|
 |-|-|-|
-|`columnClass`|||
-|`columns`||See below|
-|`maxColumns`|||
+|`columnClass`|[CSVColumn](https://github.com/do-/node-csv-events/wiki/CSVColumn)||
+|`columns`||Explicit column definitions|
+|`maxColumns`|`16384`|Maximum # of columns in the `header`|
 |`header`|`0`|Number of lines to gather `columns` definition|
 
 ### More on `columns`
