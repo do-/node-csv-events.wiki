@@ -14,7 +14,7 @@ const csv = CSVReader ({
 
 //  columnClass: class extends CSVColumn {...}
     columns: [
-      'id',              // 1st column: read as `id`, unquote
+      'id',              // 1st column: read as `id`
       null,              // 2nd column: to ignore
       [
         'name',          // 3rd column: read as `name`
