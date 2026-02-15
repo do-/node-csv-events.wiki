@@ -78,6 +78,4 @@ The `columns` option, is set. must be an array which every element is:
 
 Corresponding values are `string`s, except for the zero length case when the `empty` option value is used instead, `null` by default.
 
-For CSV rows with less cells than `columns.length`, properties my be missing. 
-
 The `\n` CSV will be read as a single `recordClass` object (`{}` by default).
