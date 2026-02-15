@@ -41,6 +41,8 @@ Records may represent lines as plain `Array`s of values or as key-value dictiona
 
 Each record may be augmented with an extra property containing the row number: this is configured via `rowNumField` and `rowNumBase` options.
 
+It's presumed that all body lines have the same structure: first of all, the same number of cells. The data model is either provided as the `columns` option, or is read from the `${header} lines.
+
 # Constructor Options
 ## Low Level 
 These options are passed to the internal [CSVEventEmitter](https://github.com/do-/node-csv-events/wiki/CSVEventEmitter) instance:
