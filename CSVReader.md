@@ -14,7 +14,7 @@ const csv = CSVReader ({
       null,            // 2nd column: to ignore
       [
         'name',        // 3rd column: read as `name`
-//       extraParam] 
+//       extraParam
       ]
 })
 
