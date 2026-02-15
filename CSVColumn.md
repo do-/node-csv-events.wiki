@@ -8,6 +8,6 @@
 
 # Properties
 |Name|Type|Description|
-|-|-|
+|-|-|-|
 |`name`|Copy of the 1st option
 |`value`|`reader.csv.value`
