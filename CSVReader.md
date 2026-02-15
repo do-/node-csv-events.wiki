@@ -40,7 +40,6 @@ These options are passed to the internal [CSVEventEmitter](https://github.com/do
 ## Row Selection and Numbering
 |Name|Default value|Description|
 |-|-|-|
-|`header`|`0`|Number of lines to gather `columns` definition|
 |`rowNumBase`|`1`|The 1st output record line # |
 |`rowNumField`|`null`|The name of the line # property (`null` for no numbering)|
 |`skip`|`0`|Number of top lines to ignore (before `header`, if any)|
@@ -48,6 +47,7 @@ These options are passed to the internal [CSVEventEmitter](https://github.com/do
 ## Column Definitions
 |Name|Default value|Description|
 |-|-|-|
+|`header`|`0`|Number of lines to gather `columns` definition|
 |`columns`||See below|
 
 ### More on `columns`
