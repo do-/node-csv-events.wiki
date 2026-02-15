@@ -40,9 +40,23 @@ These options are passed to the internal [CSVEventEmitter](https://github.com/do
 ## Row Selection and Numbering
 |Name|Default value|Description|
 |-|-|-|
-|`skip`|`0`|Number of header lines to ignore|
+|`header`|`0`|Number of lines to gather `columns` definition|
 |`rowNumBase`|`1`|The 1st output record line # |
 |`rowNumField`|`null`|The name of the line # property (`null` for no numbering)|
+|`skip`|`0`|Number of top lines to ignore (before `header`, if any)|
+
+## Column Definitions
+|Name|Default value|Description|
+|-|-|-|
+|`columns`||See below|
+
+### More on `columns`
+Specifying `columns` is mandatory to create a `CSVReader`. It must be an array which every element is:
+* either `null` (for columns to bypass)
+* or a `{name, raw}` object
+  * that can be shortened to a string `name`.
+
+`name`s are used as keys when constructing output objects.)|
 
 ## Column Definitions
 |Name|Default value|Description|
