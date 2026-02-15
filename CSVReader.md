@@ -36,6 +36,7 @@ These options are passed to the internal [CSVEventEmitter](https://github.com/do
 |`delimiter`|`','`|Column delimiter|
 |`empty`|`null`|The `value` corresponding to zero length cell content|
 |`maxLength`|1e6|The maximum cell length allowed (to prevent a memory overflow)|
+|`mask`|`0`|Unless `0` with `header` set, only selected columns will be read|
 
 ## Row Selection and Numbering
 |Name|Default value|Description|
