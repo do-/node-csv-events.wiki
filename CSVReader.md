@@ -62,7 +62,7 @@ It must be an array which every element is:
 * or a `[name, ...]` array (2nd element and so on are ignored by [CSVColumn](https://github.com/do-/node-csv-events/wiki/CSVColumn) but may be used in derived classes)
   * that can be shortened to a string `name`.
 
-`name`s are used as keys when constructing output objects.
+`name`s are used as keys when constructing output objects (unless `recordClass === Array` in which case column `names` are ignored).
 
 Corresponding values are `string`s, except for the zero length case when the `empty` option value is used instead, `null` by default.
 
