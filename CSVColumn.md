@@ -9,7 +9,7 @@
 # Properties
 |Name|Value|Note|
 |-|-|-|
-|`name`|Copy of the 1st option|The key to use when writing the value into a record
+|`name`|Copy of the 1st option|The key to use when writing the value into a record (redundant for Array records)
 |`value`|`reader.csv.value`| The value read from CSV ready to be written into a record
 
 # Methods
