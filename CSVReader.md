@@ -1,6 +1,6 @@
 `CSVReader` is an asynchronous [CSV](https://datatracker.ietf.org/doc/html/rfc4180) parser implemented as an object mode [stream.Transform](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform).
 
-The input stream must be binary, utf-8 encoded.
+The input stream must be binary, utf-8 encoded representation of a CSV text with either `CRLF` (`'\r\n'`) or `LF` (`'\n'`) line breaks.
 
 In general, the incoming stream may contain:
 * first, `${skip}` totally ignored lines (the margin);
