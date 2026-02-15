@@ -59,7 +59,7 @@ Specifying columns is mandatory: either explicitly or via `header`.
 
 It must be an array which every element is:
 * either `null` (for columns to bypass)
-* or a `{name, raw}` object
+* or a `[name, ...]` array (2nd element and so on are ignored by [CSVColumn](https://github.com/do-/node-csv-events/wiki/CSVColumn) but may be used in derived classes)
   * that can be shortened to a string `name`.
 
 `name`s are used as keys when constructing output objects.
