@@ -29,15 +29,20 @@ for await (const {id, name} of csv) {
 ```
 
 # Constructor Options
+## Low Level (see CSVEventEmitter)
+|Name|Default value|Description|
+|`delimiter`|`','`|Column delimiter|
+|`empty`|`null`|The `value` corresponding to zero length cell content|
+|`maxLength`|1e6|The maximum cell length allowed (to prevent a memory overflow)|
+
+
 |Name|Default value|Description|
 |-|-|-|
 |`columns`| |Array of column definitions (see below)|
-|`delimiter`|`','`|Column delimiter|
 |`skip`|`0`|Number of header lines to ignore|
+|`rowNumBase`|`1`|The 1st output record line # |
 |`rowNumField`|`null`|The name of the line # property (`null` for no numbering)|
-|`rowNumBase`|`1 - skip`|The 1st output record line # |
-|`empty`|`null`|The `value` corresponding to zero length cell content|
-|`maxLength`|1e6|The maximum cell length allowed (to prevent a memory overflow)|
+
 ## More on `columns`
 Specifying `columns` is mandatory to create a `CSVReader`. It must be an array which every element is:
 * either `null` (for columns to bypass)
