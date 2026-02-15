@@ -12,11 +12,10 @@ const csv = CSVReader ({
     columns: [
       'id',            // 1st column: read as `id`, unquote
       null,            // 2nd column: to ignore
-      {
-        name: 'name',  // 3rd column: read as `name`
-//      raw: true      // if you prefer to leave it quoted
-      }, 
-    ]
+      [
+        'name',        // 3rd column: read as `name`
+//       extraParam] 
+      ]
 })
 
 myReadUtf8CsvTextStream.pipe (csv)
