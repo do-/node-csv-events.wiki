@@ -53,7 +53,7 @@ These options are passed to the internal [CSVEventEmitter](https://github.com/do
 |-|-|-|
 |`columnClass`|[CSVColumn](https://github.com/do-/node-csv-events/wiki/CSVColumn)||
 |`columns`||Explicit column definitions|
-|`mask`|`0`|Unless `0` with `header` set, only selected columns will be read|
+|`mask`|`0`|Unless `0` with `header` set, only `mask`ed columns will be read|
 |`maxColumns`|`16384`|Maximum # of columns in the `header`|
 |`header`|`0`|Number of lines to gather `columns` definition|
 
