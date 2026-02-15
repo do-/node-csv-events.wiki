@@ -11,3 +11,9 @@
 |-|-|-|
 |`name`|Copy of the 1st option|The key to use when writing the value into a record
 |`value`|`reader.csv.value`| The value read from CSV ready to be written into a record
+
+# Methods
+## `copyValue ()`
+This method (normally, not to be overloaded) writes `this.value` into `this.reader.record`:
+* for an `Array` record, it `push()`es the `value`;
+* otherwise, it sets is as a property with `[this.name]`.
