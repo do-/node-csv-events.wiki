@@ -1,8 +1,8 @@
 `CSVReader` is an asynchronous [CSV](https://datatracker.ietf.org/doc/html/rfc4180) parser implemented as a [stream.Transform](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform) from a binary readable stream representing utf-8 encoded input into a readable object stream.
 
 In general, the incoming stream may contain:
-* `skip` totally ignored lines (the margin);
-* then `header` lines describing the column model (e. g. one line with column names, but maybe more to specify types etc.);
+* first, `${skip}` totally ignored lines (the margin);
+* then `${header}` lines describing the column model (e. g. one line with column names, but maybe more to specify types etc.);
 * finally, the sequence of uniformly formatted lines each of which yields one output object.
 
 ```js
