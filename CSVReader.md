@@ -10,6 +10,8 @@ const csv = CSVReader ({
 //  rowNumBase: 1,       // what # has the 1st not skipped line
 //  empty: null,         // how to interpret empty values (`''`)
 
+//  recordClass: Array   // to get [id, name] instead of {id, name}
+
 //  columnClass: class extends CSVColumn {...}
     columns: [
       'id',              // 1st column: read as `id`, unquote
