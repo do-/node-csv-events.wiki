@@ -28,7 +28,7 @@ for await (const {id, name} of csv) {
 
 # Description
 
-The input stream must be binary, utf-8 encoded representation of a CSV text with either `CRLF` (`'\r\n'`) or `LF` (`'\n'`) line breaks.
+The input stream must be a utf-8 encoded CSV text with either `CRLF` (`'\r\n'`) or `LF` (`'\n'`) line breaks.
 
 In general, the incoming stream may contain:
 * first, `${skip} >= 0` totally ignored lines (the margin);
