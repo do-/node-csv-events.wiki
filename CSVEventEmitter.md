@@ -43,12 +43,6 @@ npm install csv-events
 |`emptyDoc`|`\r\n`|If this equals the complete CSV text, no event is emitted at all|
 |`maxLength`|1e6|The maximum `buf.length` allowed (inherently, the maximum length of `write` and `end` arguments)|
 
-# Methods
-|Name|Description|
-|-|-|
-|`write (s)`| Append `s` to the internal buffer `buf` and emit all events for its parseable part; leave last unterminated cell source in `buf`|
-|`end (s)`| Execute `write (s)` and emit last events for the rest of `buf` and, finally, emits `'end'`|
-
 # Events
 |Name|Payload|Description|
 |-|-|-|
@@ -67,6 +61,18 @@ npm install csv-events
 |`to`|Number|Ending position of the current cell in `buf`|
 |`raw`|String|Verbatim copy of `buf` between `from` and `to`, except row delimiters (computed property)|
 |`value`|String|Unquoted `raw`, replaced with `empty` for a zero length string (computed property)|
+
+# Methods
+## `write (s, cb)`
+Appends `s` to the internal buffer and emits all events for its parseable part.
+
+Calls `cb ()` afterwards. If an error is occured (which can only be a `maxLength` overfolw), it's passed as an argument: `cb (err)`.
+
+The unparsed text is keept buffered.
+
+## `end (s, cb)`
+
+Executes `write (s)` and emits events for the remaining buffered text.
 
 # Limitations
 ## Line Breaks
