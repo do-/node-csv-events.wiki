@@ -23,7 +23,7 @@ Incoming data in form of [String](https://developer.mozilla.org/en-US/docs/Web/J
 
 No event carries any payload, though the parsed content details such as
 * row, column numbers;
-* unquoted cell content.
+* cell content, raw and unquoted.
 
 are available via the `CSVEventEmitter` instance properties. This approach lets the application read selected portions of incoming text avoiding some overhead related to data not in use.
 
