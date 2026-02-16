@@ -40,6 +40,7 @@ npm install csv-events
 |`mask`|`0`|Bit mask of required fields, `0` means 'all'|
 |`delimiter`|`','`|Column delimiter|
 |`empty`|`null`|The `value` corresponding to zero length cell content|
+|`emptyDoc`|`\r\n`|If this equals the complete CSV text, no event is emitted at all|
 |`maxLength`|1e6|The maximum `buf.length` allowed (inherently, the maximum length of `write` and `end` arguments)|
 
 # Methods
