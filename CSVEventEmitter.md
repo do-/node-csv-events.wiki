@@ -61,10 +61,12 @@ npm install csv-events
 |`value`|String|Unquoted `raw`, replaced with `empty` for an unquoted zero length string (computed property)|
 
 # Methods
-## `end (s, cb)`
-A wrapper for `write (s, cb)` (see below) called for the last text portion `s`. Guarantees that the last CSV line is `'\n'` terminated.
+## `end (s)`
+A wrapper for `write (s)` (see below) called for the last text portion `s` or without arguments which means `s === ''`.
 
-## `write (s, cb)`
+Guarantees the last CSV line parsed to be `'\n'` terminated.
+
+## `write (s)`
 Appends `s` to the internal buffer and emits all events for its parseable part.
 
 Calls `cb ()` afterwards. If an error is occured (which can only be a `maxLength` overfolw), it's passed as an argument: `cb (err)`.
