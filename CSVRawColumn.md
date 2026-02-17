@@ -2,4 +2,8 @@
 * it may appear to be quoted;
 * zero length strings are not replaced by the `empty` option value.
 
-The reason behind this is to minimize the overhead when transforming CSV to CSV
+The reason behind this is to minimize the overhead when transforming CSV to CSV, say:
+* filtering incoming lines based on some criteria;
+* routing a subset of source columns into a destination;
+
+and so on.
