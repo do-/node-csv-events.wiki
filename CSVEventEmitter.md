@@ -17,7 +17,7 @@ ee.on ('c', () => {
 })
 
 ee.on ('r', () => {
-  console.log ('One more line gone away...')
+  console.log (`The row #${ee.row} consisted of ${ee.column} cell(s)`)
 })
 
 ee.write ('ID,NAME\r\n')
