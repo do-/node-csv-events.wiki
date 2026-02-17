@@ -3,7 +3,7 @@
 * zero length strings are not replaced with the `empty` option value.
 
 The reason behind this is to minimize the overhead when transforming CSV to CSV, say:
-* filling up a relational table with a few selected columns from a huge file;
+* filling up a relational table with a few selected columns from a huge source file;
 * filtering incoming lines based on some criteria;
 
 and so on.
