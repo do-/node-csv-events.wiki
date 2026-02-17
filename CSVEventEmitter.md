@@ -23,11 +23,9 @@ ee.end   ('2,user\n',    callback) // `names` will be ['admin', 'user']
 
 Incoming data in form of [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)s are supplied via the `write` and `end` synchronous methods with callbacks (think [Writable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamwritable)) producing a sequence of `c` (_"cell"_) and `r` (_"row"_) events.
 
-No event carries any payload, though the parsed content details such as
-* row, column numbers;
-* cell content, raw and unquoted.
+No event carries any payload.
 
-are available via the `CSVEventEmitter` instance properties. This approach lets the application read selected portions of incoming text avoiding some overhead related to data not in use.
+The current cell's `value`, current `row` and `column` numbers are available via the emitter's calculated properties.
 
 # Installation
 ```
