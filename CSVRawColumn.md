@@ -4,6 +4,6 @@
 
 The reason behind this is to minimize the overhead when transforming CSV to CSV, say:
 * filtering incoming lines based on some criteria;
-* pumping selected columns from a huge file into a relational table;
+* filling up a relational table with a few selected columns from a huge file;
 
 and so on.
