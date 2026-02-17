@@ -8,4 +8,4 @@ The reason behind this is to minimize the overhead when transforming CSV to CSV,
 
 and so on.
 
-In such cases, only line breaks and commas are subject to parsing, but cells' inner texts can be recycled as is, quotes included.
+In such cases, cells' inner texts can be recycled as is, quotes included, thus saving a few CPU cycles.
