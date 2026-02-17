@@ -23,7 +23,7 @@ ee.end   ('2,user\n',    callback) // `names` will be ['admin', 'user']
 
 Incoming data in form of [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)s are supplied via the `write` and `end` synchronous methods with callbacks (think [Writable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamwritable)) producing a sequence of `c` (_"cell"_) and `r` (_"row"_) events.
 
-No event carries any payload. Subscribers read the current cell's `value`, `row` and `column` number via the emitter's calculated properties.
+No event carries any payload. Subscribers have access to the current cell's `value` along with `row` and `column` number via the emitter's calculated properties.
 
 # Installation
 ```
