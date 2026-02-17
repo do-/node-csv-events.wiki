@@ -21,11 +21,13 @@ ee.write ('1,admin\n',   callback)
 ee.end   ('2,user\n',    callback) // `names` will be ['admin', 'user']
 ```
 
-Incoming data are supplied as [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) arguments to `write` and `end` methods. with callbacks (think [Writable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamwritable)).
+Incoming data are supplied as [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) arguments to `write ()` and `end ()` methods. with callbacks (think [Writable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamwritable)).
 
 During each of that calls, a series of `'c'` (_"cell"_) and `'r'` (_[end of] "row"_) events is emitted.
 
 No event carries any payload. Subscribers have access to the current cell's `value` along with its `row` and `column` number via the emitter's properties.
+
+So, each chunk of CSV source is processed synchronously. Parsing huge strings at once may lead to a considerable performance degradation.
 
 # Installation
 ```
