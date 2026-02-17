@@ -76,6 +76,7 @@ The unparsed text is keept buffered.
 `CSVEventEmitter` always recognizes both:
 * `CRLF` (`'\r\n'`, RFC 4180, Windows style) and
 * `LF`  (`'\n'`, UNIX style)
+
 as line breaks without explicit option setting.
 
 There is no way to apply `CSVEventEmitter` directly to texts generated with MacOS pre-X, Commodore, Amiga etc. neither any plans to implement such compatibility features.
