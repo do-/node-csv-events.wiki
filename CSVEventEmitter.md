@@ -60,7 +60,7 @@ npm install csv-events
 |`from`|Number|Starting position of the current cell in `buf`|
 |`to`|Number|Ending position of the current cell in `buf`|
 |`raw`|String|Verbatim copy of `buf` between `from` and `to`, except row delimiters (computed property)|
-|`value`|String|Unquoted `raw`, replaced with `empty` for a zero length string (computed property)|
+|`value`|String|Unquoted `raw`, replaced with `empty` for an unquoted zero length string (computed property)|
 
 # Methods
 ## `end (s, cb)`
