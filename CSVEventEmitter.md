@@ -83,4 +83,4 @@ There is no way to apply `CSVEventEmitter` directly to texts generated with MacO
 ## CSV Validity
 `CSVEventEmitter` doesn't make any attempt to restore data from broken CSV source. So, a single unbalanced double quote will mess up the rest of file.
 
-The best `CSVEventEmitter` can do in such case is not to waste too much memory keeping its internal buffer limited by `maxLength`.
+The best `CSVEventEmitter` can do in such case is not to waste too much memory by keeping its internal buffer limited with `maxLength`.
