@@ -61,7 +61,7 @@ npm install csv-events
 |`value`|String|Unquoted `raw`, replaced with `empty` for an unquoted zero length string (computed property)|
 
 # Methods
-## `end (s)`
+## `end ([s])`
 A wrapper for `write (s)` (see below) called for the last text portion `s` or without arguments which means `s === ''`.
 
 Guarantees the last CSV line parsed to be `'\n'` terminated.
