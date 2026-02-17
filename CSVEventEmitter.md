@@ -21,7 +21,7 @@ ee.write ('1,admin\n',   callback)
 ee.end   ('2,user\n',    callback) // `names` will be ['admin', 'user']
 ```
 
-Incoming data are supplied as [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) arguments to `write ()` and `end ()` methods.
+Incoming data are supplied as [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) arguments to `write ()` and `end ()` methods. Errors are reported via a callback, in a [Writable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamwritable)-like manner.
 
 During each of that calls, a series of `'c'` (_"cell"_) and `'r'` (_[end of] "row"_) events is emitted.
 
