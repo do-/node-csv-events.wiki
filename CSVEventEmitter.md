@@ -10,8 +10,14 @@ const ee = new CSVEventEmitter ({
 // maxLength: 1e6,
 })
 
-const names = []; ee.on ('c', () => {
+const names = []
+
+ee.on ('c', () => {
   if (ee.row !== 0n && ee.column === 1) names.push (ee.value)
+})
+
+ee.on ('r', () => {
+  console.log ('One more line gone away...')
 })
 
 ee.write ('ID,NAME\r\n')
