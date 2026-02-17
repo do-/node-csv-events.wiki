@@ -67,9 +67,7 @@ A wrapper for `write (s)` (see below) called for the last text portion `s` or wi
 Guarantees the last CSV line parsed to be `'\n'` terminated.
 
 ## `write (s)`
-Appends `s` to the internal buffer and emits all events for its parseable part.
-
-Calls `cb ()` afterwards. If an error is occured (which can only be a `maxLength` overfolw), it's passed as an argument: `cb (err)`.
+Appends `s` to the internal buffer and emits all events for its parseable part, unless `maxLength` is exceeded in wich case an error is thrown.
 
 The unparsed text is keept buffered.
 
