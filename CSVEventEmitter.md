@@ -27,7 +27,7 @@ During each of that calls, a series of `'c'` (_"cell"_) and `'r'` (_[end of] "ro
 
 No event carries any payload. Subscribers have access to the current cell's `value` along with its `row` and `column` number via the emitter's properties.
 
-So, each chunk of CSV source is processed synchronously. Parsing huge strings at once may lead to a considerable performance degradation.
+So, each chunk of CSV source is processed synchronously. Parsing huge strings at once may lead to a considerable performance degradation. In applications, using [CSVReader](https://github.com/do-/node-csv-events/wiki/CSVReader) or a similar streaming wrapper is strongly encouraged.
 
 # Installation
 ```
