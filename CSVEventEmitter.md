@@ -14,14 +14,12 @@ const names = []; ee.on ('c', () => {
   if (ee.row !== 0n && ee.column === 1) names.push (ee.value)
 })
 
-const callback = err => console.log (err ?? 'OK')
-
-ee.write ('ID,NAME\r\n', callback)
-ee.write ('1,admin\n',   callback)
-ee.end   ('2,user\n',    callback) // `names` will be ['admin', 'user']
+ee.write ('ID,NAME\r\n')
+ee.write ('1,admin\n')
+ee.end   ('2,user\n') // `names` will be ['admin', 'user']
 ```
 
-Incoming data are supplied as [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) arguments to `write ()` and `end ()` methods. Errors are reported via a callback, in a [Writable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamwritable)-like manner.
+Incoming data are supplied as [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) arguments to `write ()` and `end ()` methods.
 
 During each of that calls, a series of `'c'` (_"cell"_) and `'r'` (_[end of] "row"_) events is emitted.
 
