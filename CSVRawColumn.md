@@ -1,0 +1,1 @@
+`CSVRawColumn` is a class totally similar to [CSVColumn](https://github.com/do-/node-csv-events/wiki/CSVColumn) with one exception: its `value` calculated property 
