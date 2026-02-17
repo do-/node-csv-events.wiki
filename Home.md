@@ -2,7 +2,8 @@
 
 * [CSVEventEmitter](CSVEventEmitter): a low level event emitter;
 * [CSVReader](CSVReader): an application level object stream transformer;
-  * [CSVColumn](CSVColumn): an object describing a table column.
+  * [CSVColumn](CSVColumn): the base class for column metadata representation
+  * [CSVRawColumn](CSVRawColumn): 
 
 # Installation
 ```
