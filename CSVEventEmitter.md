@@ -17,8 +17,8 @@ const names = []; ee.on ('c', () => {
 const callback = err => console.log (err ?? 'OK')
 
 ee.write ('ID,NAME\r\n', callback)
-ee.write ('1,admin\n', callback)
-ee.end ('2,user\n', callback) // `names` will be ['admin', 'user']
+ee.write ('1,admin\n',   callback)
+ee.end   ('2,user\n',    callback) // `names` will be ['admin', 'user']
 ```
 
 Incoming data in form of [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)s are supplied via the `write` and `end` synchronous methods with callbacks (think [Writable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamwritable)) producing a sequence of `c` (_"cell"_) and `r` (_"row"_) events.
