@@ -2,8 +2,8 @@
 
 * [CSVEventEmitter](CSVEventEmitter): a low level event emitter;
 * [CSVReader](CSVReader): an application level object stream transformer;
-  * [CSVColumn](CSVColumn): the base class for column metadata representation
-  * [CSVRawColumn](CSVRawColumn): 
+  * [CSVColumn](CSVColumn): the extendable class for column metadata representation;
+  * [CSVRawColumn](CSVRawColumn): the means to access raw, quoted cells' content
 
 # Installation
 ```
