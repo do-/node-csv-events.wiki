@@ -40,7 +40,12 @@ for await (const {id, name} of csv) {
 
 # Description
 
-The input stream must be a utf-8 encoded CSV text with either `CRLF` (`'\r\n'`) or `LF` (`'\n'`) line breaks.
+The input stream must be a CSV text with either `CRLF` (`'\r\n'`) or `LF` (`'\n'`) line breaks. 
+
+The encoding is determined by the first bytes:
+* `FE FF` is recognized as `utf-16le` [BOM](https://en.wikipedia.org/wiki/Byte_order_mark);
+* `EF BB BF` — as `utf-8` BOM;
+* any text starting otherwise is considered BOMless `utf-8`.
 
 In general, this text may contain:
 * first, `${skip} >= 0` totally ignored lines (the margin);
