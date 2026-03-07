@@ -43,8 +43,8 @@ for await (const {id, name} of csv) {
 The input stream must be a CSV text.
 
 The encoding is determined by the first bytes:
-* `FE FF` is recognized as `utf-16le` [BOM](https://en.wikipedia.org/wiki/Byte_order_mark);
-* `EF BB BF` — as `utf-8` BOM;
+* `FE FF` is recognized as the `utf-16le` [BOM](https://en.wikipedia.org/wiki/Byte_order_mark);
+* `EF BB BF` — as the `utf-8` BOM;
 * any text starting otherwise is considered BOMless `utf-8`.
 
 When the BOM is present, it must entirely fit in the first chunk fed to the reader.
