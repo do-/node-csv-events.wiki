@@ -47,9 +47,9 @@ The encoding is determined by the first bytes:
 * `EF BB BF` — as `utf-8` BOM;
 * any text starting otherwise is considered BOMless `utf-8`.
 
-When the BOM is present, it must entirely fit in the first chunk read.
+When the BOM is present, it must entirely fit in the first chunk fed to the reader.
 
-For line breaks, both `CRLF` (`'\r\n'`) and `LF` (`'\n'`) work.
+For line breaks, both `CRLF` (`'\r\n'`) and `LF` (`'\n'`) work. They can even coexist in one stream.
 
 In general, the text may contain:
 * first, `${skip} >= 0` totally ignored lines (the margin);
