@@ -55,7 +55,7 @@ Custom classes are too allowed as `recordClass` values. This is the way to add s
 
 It's presumed that all body lines have the same structure: at least, the same number of cells. The data model is either provided as the `columns` option, or is read from the first `${header}` lines (only `${mask}`ed columns, when set). In all cases, for each definition provided, a [CSVColumn](https://github.com/do-/node-csv-events/wiki/CSVColumn) or its descendant instance is created.
 
-Custom `columnClass`es may carry extra metainformation (e. g. column type, default value etc.) and use it to alter output records content by overloading the `value` property getter.
+Custom `columnClass`es may carry extra metainformation (e. g. column type, default value etc.) and use it to alter output records content by overloading the `value` property getter. Different columns may be represented by different classes: this is determined by a function set as the `columnClassSelector`.
 
 # Constructor Options
 ## Low Level 
