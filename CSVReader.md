@@ -57,7 +57,7 @@ It's presumed that all body lines have the same structure: at least, the same nu
 
 Custom `columnClass`es may carry extra metainformation (e. g. column type, default value etc.) and use it to alter output records content by overloading the `value` property getter. Different columns may be represented by different classes: this is determined by a function set as the `columnClassSelector`.
 
-All kinds of errors [destroy ()](https://nodejs.org/docs/latest/api/stream.html#readabledestroyerror)
+All kinds of errors coming from custom code are routed to [this.destroy ()](https://nodejs.org/docs/latest/api/stream.html#readabledestroyerror). This way, developers may (relatively) safely implement all necessary data validations by throwing errors from custom constructors, `value` getters, `valueOf()` etc. having to intercept all them in one `error` handler.
 
 # Constructor Options
 ## Low Level 
