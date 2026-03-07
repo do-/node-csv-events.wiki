@@ -57,6 +57,8 @@ It's presumed that all body lines have the same structure: at least, the same nu
 
 Custom `columnClass`es may carry extra metainformation (e. g. column type, default value etc.) and use it to alter output records content by overloading the `value` property getter. Different columns may be represented by different classes: this is determined by a function set as the `columnClassSelector`.
 
+All kinds of errors [destroy ()](https://nodejs.org/docs/latest/api/stream.html#readabledestroyerror)
+
 # Constructor Options
 ## Low Level 
 These options are passed to the internal [CSVEventEmitter](https://github.com/do-/node-csv-events/wiki/CSVEventEmitter) instance:
