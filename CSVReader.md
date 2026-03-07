@@ -47,6 +47,8 @@ The encoding is determined by the first bytes:
 * `EF BB BF` — as `utf-8` BOM;
 * any text starting otherwise is considered BOMless `utf-8`.
 
+When the BOM is present, it must entirely fit in the first chunk read.
+
 For line breaks, both `CRLF` (`'\r\n'`) and `LF` (`'\n'`) work.
 
 In general, this text may contain:
