@@ -13,7 +13,9 @@ const csv = CSVReader ({
 //  recordClass: Array   // to get [id, name] instead of {id, name}
 
 //  columnClassSelector: (name, ...) => {/* some CSVColumn descendants */}
-//  columnClass: class extends CSVColumn {...}
+//  ...or...
+//  columnClass: class extends CSVColumn {...} // one custom for all
+
     columns: [
       'id',              // 1st column: read as `id`
       null,              // 2nd column: to ignore
