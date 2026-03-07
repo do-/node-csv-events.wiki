@@ -51,7 +51,7 @@ When the BOM is present, it must entirely fit in the first chunk read.
 
 For line breaks, both `CRLF` (`'\r\n'`) and `LF` (`'\n'`) work.
 
-In general, this text may contain:
+In general, the text may contain:
 * first, `${skip} >= 0` totally ignored lines (the margin);
 * then, `${header} >= 0` lines describing the column model (e. g. one line with column names, but maybe more to specify types etc.);
 * finally, the body: a sequence of uniformly formatted lines.
