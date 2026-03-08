@@ -80,9 +80,13 @@ Different columns may be represented by different classes: this is determined by
 
 ## Records
 
-Records may represent lines as plain `Array`s of values or as key-value dictionary objects: it's configurable via the `recordClass` option. Each record may be augmented with an extra property containing the row number: this is configured via `rowNumField` and `rowNumBase` options.
+By default, each CSV line read is transformed into a plain key-value dictionary object.
+
+Alternatively, with `recordClass: Array`, records may represent lines as plain `Array`s of values.
 
 Custom classes are too allowed as `recordClass` values. This is the way to add some final formatting by implementing the [`valueOf()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/valueOf) method since these are its results that are utimately [`push`](https://nodejs.org/docs/latest/api/stream.html#readablepushchunk-encoding)ed into the stream instead of raw records. [Nullish](https://developer.mozilla.org/en-US/docs/Glossary/Nullish) `valueOf()` results are silently skipped.
+
+Each record may be augmented with an extra property containing the row number: this is configured via `rowNumField` and `rowNumBase` options.
 
 ## Error handling
 With `CSVReader`, developers may (relatively) safely perform all necessary data validations by throwing errors from custom constructors, `value` getters, `valueOf()` etc.
