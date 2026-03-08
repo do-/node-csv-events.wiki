@@ -113,7 +113,7 @@ These options are passed to the internal [CSVEventEmitter](https://github.com/do
 ## Column Definitions
 |Name|Default value|Description|
 |-|-|-|
-|`columnClass`|[CSVColumn](https://github.com/do-/node-csv-events/wiki/CSVColumn)||
+|`columnClass`|[CSVColumn](https://github.com/do-/node-csv-events/wiki/CSVColumn)|the class of column definition objects (if one for all)|
 |`columnClassSelector`|`(name,...) => this.columnClass`||
 |`columns`||Explicit column definitions|
 |`mask`|`0`|Unless `0` with `header` set, only `mask`ed columns will be read|
