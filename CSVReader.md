@@ -102,14 +102,6 @@ These options are passed to the internal [CSVEventEmitter](https://github.com/do
 |`empty`|`null`|The `value` corresponding to zero length cell content|
 |`maxLength`|1e6|The maximum cell length allowed (to prevent a memory overflow)|
 
-## Row Selection and Numbering
-|Name|Default value|Description|
-|-|-|-|
-|`recordClass`|`Object`|May be set as `Array`|
-|`rowNumBase`|`1`|The 1st output record line # |
-|`rowNumField`|`null`|The name of the line # property (`null` for no numbering)|
-|`skip`|`0`|Number of top lines to ignore (before `header`, if any)|
-
 ## Column Definitions
 |Name|Default value|Description|
 |-|-|-|
@@ -119,3 +111,11 @@ These options are passed to the internal [CSVEventEmitter](https://github.com/do
 |`mask`|`0`|Unless `0` with `header` set, only `mask`ed columns will be read|
 |`maxColumns`|`16384`|Maximum # of columns in the `header` (to prevent a memory overflow)|
 |`header`|`0`|Number of lines to gather `columns` definition|
+
+## Row Selection and Numbering
+|Name|Default value|Description|
+|-|-|-|
+|`recordClass`|`Object`|May be set as `Array`|
+|`rowNumBase`|`1`|The 1st output record line # |
+|`rowNumField`|`null`|The name of the line # property (`null` for no numbering)|
+|`skip`|`0`|Number of top lines to ignore (before `header`, if any)|
