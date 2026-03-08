@@ -92,7 +92,7 @@ More flexibility is available by using a custom `recordClass`. It can:
 Each record may be augmented with an extra property containing the row number: this is configured via `rowNumField` and `rowNumBase` options.
 
 ## Error handling
-With `CSVReader`, developers may (relatively) safely perform all necessary data validations by throwing errors from custom constructors, `value` getters, `valueOf()` etc.
+With `CSVReader`, developers can safely throw errors from custom constructors, `value` getters, setters, `valueOf()` etc.
 
 All errors thrown from within `'c'` event handlers (that is, at the end of a cell) are emitted as `'c-error'` events.
 
