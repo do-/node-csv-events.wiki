@@ -74,6 +74,7 @@ Records may represent lines as plain `Array`s of values or as key-value dictiona
 Custom classes are too allowed as `recordClass` values. This is the way to add some final formatting by implementing the [`valueOf()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/valueOf) method since these are its results that are utimately [`push`](https://nodejs.org/docs/latest/api/stream.html#readablepushchunk-encoding)ed into the stream instead of raw records. [Nullish](https://developer.mozilla.org/en-US/docs/Glossary/Nullish) `valueOf()` results are silently skipped.
 
 ## Error handling
+With `CSVReader`, developers may (relatively) safely perform all necessary data validations by throwing errors from custom constructors, `value` getters, `valueOf()` etc.
 
 All kinds of errors coming from custom code are routed to [this.destroy ()](https://nodejs.org/docs/latest/api/stream.html#readabledestroyerror). This way, developers may (relatively) safely perform all necessary data validations by throwing errors from custom constructors, `value` getters, `valueOf()` etc. having to implement just a single `error` handler.
 
