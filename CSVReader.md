@@ -80,7 +80,7 @@ All errors thrown from within `'c'` event handlers (that is, at the end of a cel
 
 All errors thrown from within `'r'` event handlers (that is, at the end of a line) are emitted as `'r-error'` events.
 
-All kinds of errors coming from custom code are routed to [this.destroy ()](https://nodejs.org/docs/latest/api/stream.html#readabledestroyerror). This way, developers may (relatively) safely perform all necessary data validations by throwing errors from custom constructors, `value` getters, `valueOf()` etc. having to implement just a single `error` handler.
+In both cases, unless a custom handler is installed, the `CSVReader` instance is [this.destroy ()](https://nodejs.org/docs/latest/api/stream.html#readabledestroyerror)ed.
 
 # Constructor Options
 ## Low Level 
