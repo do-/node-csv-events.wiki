@@ -39,6 +39,7 @@ for await (const {id, name} of csv) {
 ```
 
 # Description
+## General Structure
 
 The input stream must be a CSV text.
 
@@ -58,13 +59,19 @@ In general, the text may contain:
 
 `CSVReader` skips the margin, reads the header and then yields one record object for each line of the body. The one exception is for a source consisting of a single line break (this is how MS Excel saves empty sheets) — in this case, no record is yielded at all.
 
-Records may represent lines as plain `Array`s of values or as key-value dictionary objects: it's configurable via the `recordClass` option. Each record may be augmented with an extra property containing the row number: this is configured via `rowNumField` and `rowNumBase` options.
-
-Custom classes are too allowed as `recordClass` values. This is the way to add some final formatting by implementing the [valueOf()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/valueOf) method since these are its results that are utimately [`push`](https://nodejs.org/docs/latest/api/stream.html#readablepushchunk-encoding)ed into the stream instead of raw records.
+## Columns
 
 It's presumed that all body lines have the same structure: at least, the same number of cells. The data model is either provided as the `columns` option, or is read from the first `${header}` lines (only `${mask}`ed columns, when set). In all cases, for each definition provided, a [CSVColumn](https://github.com/do-/node-csv-events/wiki/CSVColumn) or its descendant instance is created.
 
 Custom `columnClass`es may carry extra metainformation (e. g. column type, default value etc.) and use it to alter output records content by overloading the `value` property getter. Different columns may be represented by different classes: this is determined by a function set as the `columnClassSelector`.
+
+## Records
+
+Records may represent lines as plain `Array`s of values or as key-value dictionary objects: it's configurable via the `recordClass` option. Each record may be augmented with an extra property containing the row number: this is configured via `rowNumField` and `rowNumBase` options.
+
+Custom classes are too allowed as `recordClass` values. This is the way to add some final formatting by implementing the [valueOf()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/valueOf) method since these are its results that are utimately [`push`](https://nodejs.org/docs/latest/api/stream.html#readablepushchunk-encoding)ed into the stream instead of raw records.
+
+## Error handling
 
 All kinds of errors coming from custom code are routed to [this.destroy ()](https://nodejs.org/docs/latest/api/stream.html#readabledestroyerror). This way, developers may (relatively) safely perform all necessary data validations by throwing errors from custom constructors, `value` getters, `valueOf()` etc. having to implement just a single `error` handler.
 
