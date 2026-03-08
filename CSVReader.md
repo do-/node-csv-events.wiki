@@ -31,6 +31,12 @@ const csv = CSVReader ({
 
 })
 
+const note = err => csv.record._error ??= err
+
+csv
+  .on ('c-error', note)
+  .on ('r-error', note)
+
 myReadUtf8CsvTextStream.pipe (csv)
 
 for await (const {id, name} of csv) {
