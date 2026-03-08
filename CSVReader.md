@@ -76,6 +76,10 @@ Custom classes are too allowed as `recordClass` values. This is the way to add s
 ## Error handling
 With `CSVReader`, developers may (relatively) safely perform all necessary data validations by throwing errors from custom constructors, `value` getters, `valueOf()` etc.
 
+All errors thrown from within `'c'` event handlers (that is, at the end of a cell) are emitted as `'c-error'` events.
+
+All errors thrown from within `'r'` event handlers (that is, at the end of a line) are emitted as `'r-error'` events.
+
 All kinds of errors coming from custom code are routed to [this.destroy ()](https://nodejs.org/docs/latest/api/stream.html#readabledestroyerror). This way, developers may (relatively) safely perform all necessary data validations by throwing errors from custom constructors, `value` getters, `valueOf()` etc. having to implement just a single `error` handler.
 
 # Constructor Options
