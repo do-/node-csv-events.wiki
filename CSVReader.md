@@ -114,7 +114,7 @@ These options are passed to the internal [CSVEventEmitter](https://github.com/do
 |Name|Default value|Description|
 |-|-|-|
 |`columnClass`|[CSVColumn](https://github.com/do-/node-csv-events/wiki/CSVColumn)|the class of column definition objects (if one for all)|
-|`columnClassSelector`|`(name,...) => this.columnClass`||
+|`columnClassSelector`|`(name,...) => this.columnClass`| column definition class selector |
 |`columns`||Explicit column definitions|
 |`mask`|`0`|Unless `0` with `header` set, only `mask`ed columns will be read|
 |`maxColumns`|`16384`|Maximum # of columns in the `header` (to prevent a memory overflow)|
