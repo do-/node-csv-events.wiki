@@ -74,10 +74,14 @@ In general, the text may contain:
 
 It's presumed that all body lines have the same structure: at least, the same number of cells. The data model is 
 * either provided as the `columns` option, 
-* or is read from the first `${header}` lines 
-  * only `${mask}`ed columns, when the `mask` is set. 
+* or is read from the first `${header}` lines.
 
-In all cases, for each definition provided, a [CSVColumn](https://github.com/do-/node-csv-events/wiki/CSVColumn) or its descendant instance is created.
+In all cases, for each definition provided (except for `${mask}`ed out ones, when the `mask` option is set), a [CSVColumn](https://github.com/do-/node-csv-events/wiki/CSVColumn) or its descendant instance is created.
+
+Basically, each column is an object that:
+* knows its `name`;
+* fetches the `value` of the current cell;
+* provides those `name` and `value` when the current record is filled in.
 
 Custom `columnClass`es may carry extra metainformation (e. g. column type, default value etc.) and use it to alter output records content by overloading the `value` property getter. 
 
