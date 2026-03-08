@@ -80,10 +80,13 @@ In all cases, for each definition provided (except for `${mask}`ed out ones, whe
 
 Basically, each column is an object that:
 * knows its `name`;
-* fetches the `value` of the current cell;
+* reads the (unquoted) `value` of the current cell;
 * provides those `name` and `value` when the current record is filled in.
 
-Custom `columnClass`es may carry extra metainformation (e. g. column type, default value etc.) and use it to alter output records content by overloading the `value` property getter. 
+Custom `columnClass`es may carry extra metainformation (e. g. column type, default value etc.) and use it to alter output records content by 
+overloading the `value` property getter:
+* performing validation / throwing errors (that's safe, see below);
+* adding extra formatting.
 
 Different columns may be represented by different classes: this is determined by a function set as the `columnClassSelector`.
 
