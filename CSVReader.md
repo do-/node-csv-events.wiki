@@ -71,7 +71,7 @@ Different columns may be represented by different classes: this is determined by
 
 Records may represent lines as plain `Array`s of values or as key-value dictionary objects: it's configurable via the `recordClass` option. Each record may be augmented with an extra property containing the row number: this is configured via `rowNumField` and `rowNumBase` options.
 
-Custom classes are too allowed as `recordClass` values. This is the way to add some final formatting by implementing the [valueOf()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/valueOf) method since these are its results that are utimately [`push`](https://nodejs.org/docs/latest/api/stream.html#readablepushchunk-encoding)ed into the stream instead of raw records.
+Custom classes are too allowed as `recordClass` values. This is the way to add some final formatting by implementing the [`valueOf()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/valueOf) method since these are its results that are utimately [`push`](https://nodejs.org/docs/latest/api/stream.html#readablepushchunk-encoding)ed into the stream instead of raw records. Nullish `valueOf()` results are skipped silently.
 
 ## Error handling
 
