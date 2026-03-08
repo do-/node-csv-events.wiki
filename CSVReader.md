@@ -86,10 +86,8 @@ Alternatively, you can have records in form of `Array`s of values (again, one el
 
 More flexibility is available by using a custom `recordClass`. It can:
 * implement specific setters for individual fields (bound by name to corresponding columns);
-* override the [`valueOf()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/valueOf), which result is passed to [`push`](https://nodejs.org/docs/latest/api/stream.html#readablepushchunk-encoding) and so goes into the stream;
+* override the [`valueOf()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/valueOf) method, which result is passed to [`push`](https://nodejs.org/docs/latest/api/stream.html#readablepushchunk-encoding) and so goes into the stream;
   * except for [nullish](https://developer.mozilla.org/en-US/docs/Glossary/Nullish) values that are silently ignored.
-
-Custom classes are too allowed as `recordClass` values. This is the way to add some final formatting by implementing the [`valueOf()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/valueOf) method since these are its results that are utimately [`push`](https://nodejs.org/docs/latest/api/stream.html#readablepushchunk-encoding)ed into the stream instead of raw records. [Nullish](https://developer.mozilla.org/en-US/docs/Glossary/Nullish) `valueOf()` results are silently skipped.
 
 Each record may be augmented with an extra property containing the row number: this is configured via `rowNumField` and `rowNumBase` options.
 
