@@ -11,6 +11,11 @@ const csv = CSVReader ({
 //  empty: null,         // how to interpret empty values (`''`)
 
 //  recordClass: Array   // to get [id, name] instead of {id, name}
+//  recordClass: class {
+//    valueOf () {       // skip records with _error set
+//      return this._error ? null : this
+//    }
+//  }
 
 //  columnClassSelector: (name, ...) => {/* some CSVColumn descendants */}
 //  ...or...
