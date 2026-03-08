@@ -85,8 +85,9 @@ By default, each incoming CSV line is transformed into a plain object with prope
 Alternatively, you can have records in form of `Array`s of values (again, one element per column) by setting `recordClass: Array`.
 
 More flexibility is available by using a custom `recordClass`. It can:
-* implement custom setters for known named fields;
-* override the [`valueOf()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/valueOf) method to perform additional transformations of the value passed to [`push`](https://nodejs.org/docs/latest/api/stream.html#readablepushchunk-encoding);
+* implement specific setters for individual fields (bound by name to corresponding columns);
+* override the [`valueOf()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/valueOf) which result is passed to [`push`](https://nodejs.org/docs/latest/api/stream.html#readablepushchunk-encoding);
+  * in particular, returning `null` from `valueOf()` .
 
 Custom classes are too allowed as `recordClass` values. This is the way to add some final formatting by implementing the [`valueOf()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/valueOf) method since these are its results that are utimately [`push`](https://nodejs.org/docs/latest/api/stream.html#readablepushchunk-encoding)ed into the stream instead of raw records. [Nullish](https://developer.mozilla.org/en-US/docs/Glossary/Nullish) `valueOf()` results are silently skipped.
 
